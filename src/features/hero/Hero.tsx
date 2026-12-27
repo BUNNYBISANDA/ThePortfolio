@@ -1,6 +1,7 @@
 import { profile } from '@/content/profile';
 import { Clock } from '@/components/ui/Clock';
 import { BunMark } from '@/features/intro/BunMark';
+import { asset } from '@/lib/base';
 import { HeroStage } from './HeroStage';
 
 export function Hero() {
@@ -25,8 +26,7 @@ export function Hero() {
         <Clock />
         <span className="hero-hint">Scroll to take it apart</span>
         {/* a full load on purpose: the intro has to be in place before first paint */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/?intro=1" className="bun-replay link"><BunMark size={22} /><span className="bun-label">Replay intro</span></a>
+        <a href={asset('/?intro=1')} className="bun-replay link"><BunMark size={22} /><span className="bun-label">Replay intro</span></a>
       </div>
     </HeroStage>
   );

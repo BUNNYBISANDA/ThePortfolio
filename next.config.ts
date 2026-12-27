@@ -8,6 +8,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   output: pages ? 'export' : undefined,
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   images: { formats: ['image/avif', 'image/webp'], unoptimized: pages },
 };
 

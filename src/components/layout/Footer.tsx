@@ -1,5 +1,6 @@
 import { profile } from '@/content/profile';
 import { Clock, Year } from '@/components/ui/Clock';
+import { asset } from '@/lib/base';
 import { HelpButton } from '@/components/interactions/Shortcuts';
 
 export function Footer() {
@@ -8,8 +9,7 @@ export function Footer() {
       <span>© <Year /> {profile.name}</span>
       <span>Designed and engineered in Bangkok</span>
       <Clock />
-      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-      <a href="/?intro=1" className="link">Replay intro</a>
+      <a href={asset('/?intro=1')} className="link">Replay intro</a>
       <HelpButton />
     </footer>
   );

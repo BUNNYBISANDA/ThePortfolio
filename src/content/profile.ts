@@ -1,3 +1,5 @@
+import { asset } from '@/lib/base';
+
 /** Single source of truth for personal facts. Taken from the supplied CV — edit here only. */
 export const profile = {
   name: 'Bisanda Jayathilaka',
@@ -14,7 +16,7 @@ export const profile = {
   email: 'bunnybisanda05@gmail.com',
   github: 'https://github.com/BUNNYBISANDA',
   linkedin: 'https://www.linkedin.com/in/bisanda-jayathilaka-373635311',
-  cv: '/documents/Bisanda-Jayathilaka-CV.pdf',
+  cv: asset('/documents/Bisanda-Jayathilaka-CV.pdf'),
   education: {
     degree: 'Bachelor of Science in Information Technology',
     school: 'Siam University, Bangkok',

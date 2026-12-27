@@ -1,3 +1,5 @@
+import { asset } from '@/lib/base';
+
 /** Case study content. Only statements supported by the CV or a repository. Omit a field rather than guess. */
 export type Shot = { src: string; alt: string; w: number; h: number; caption: string };
 export type Block = { title: string; body: string };
@@ -36,11 +38,11 @@ export const projects: Project[] = [
     outcomes: ['Built for a Bangkok barber shop', 'Live demonstration publicly deployed', 'Source code public on GitHub'],
     links: [{ label: 'Open the live site', href: 'https://hook-menclub.vercel.app/' }, { label: 'View the repository', href: 'https://github.com/BUNNYBISANDA/HOOKSsalon' }],
     shots: [
-      { src: '/images/hook/exterior.webp', w: 1600, h: 1000, alt: '3D rendering of the Hook Menclub storefront at dusk with a lit sign', caption: 'The street, at dusk' },
-      { src: '/images/hook/door.webp', w: 1600, h: 1000, alt: 'Closer view of the shop door and neon lettering in Thai and English', caption: 'At the door' },
-      { src: '/images/hook/enter.webp', w: 1600, h: 1000, alt: 'The shop door swung open onto the interior', caption: 'The door opens' },
-      { src: '/images/hook/interior.webp', w: 1600, h: 1000, alt: '3D interior with barber chairs, mirrors and pendant lamps', caption: 'Inside' },
-      { src: '/images/hook/chair.webp', w: 1600, h: 1000, alt: 'A barber chair under a pendant lamp with the words Take a seat', caption: 'Take a seat' },
+      { src: asset('/images/hook/exterior.webp'), w: 1600, h: 1000, alt: '3D rendering of the Hook Menclub storefront at dusk with a lit sign', caption: 'The street, at dusk' },
+      { src: asset('/images/hook/door.webp'), w: 1600, h: 1000, alt: 'Closer view of the shop door and neon lettering in Thai and English', caption: 'At the door' },
+      { src: asset('/images/hook/enter.webp'), w: 1600, h: 1000, alt: 'The shop door swung open onto the interior', caption: 'The door opens' },
+      { src: asset('/images/hook/interior.webp'), w: 1600, h: 1000, alt: '3D interior with barber chairs, mirrors and pendant lamps', caption: 'Inside' },
+      { src: asset('/images/hook/chair.webp'), w: 1600, h: 1000, alt: 'A barber chair under a pendant lamp with the words Take a seat', caption: 'Take a seat' },
     ],
   },
   {
@@ -64,9 +66,9 @@ export const projects: Project[] = [
     outcomes: ['In use', '63 notes and 28 concept maps imported', '267 media files imported', '11-table database schema'],
     links: [],
     shots: [
-      { src: '/images/medi/map.webp', w: 1075, h: 800, alt: 'A note card beside a colour-coded mind map for abdominal pain', caption: 'Card and concept map, side by side' },
-      { src: '/images/medi/home.webp', w: 1075, h: 360, alt: 'Home screen asking What do you want to revise, with department list', caption: 'One question to start' },
-      { src: '/images/medi/phone.webp', w: 390, h: 844, alt: 'Phone view of the Achalasia card with a drawn barium swallow diagram', caption: 'On a phone, found by nickname' },
+      { src: asset('/images/medi/map.webp'), w: 1075, h: 800, alt: 'A note card beside a colour-coded mind map for abdominal pain', caption: 'Card and concept map, side by side' },
+      { src: asset('/images/medi/home.webp'), w: 1075, h: 360, alt: 'Home screen asking What do you want to revise, with department list', caption: 'One question to start' },
+      { src: asset('/images/medi/phone.webp'), w: 390, h: 844, alt: 'Phone view of the Achalasia card with a drawn barium swallow diagram', caption: 'On a phone, found by nickname' },
     ],
   },
   {

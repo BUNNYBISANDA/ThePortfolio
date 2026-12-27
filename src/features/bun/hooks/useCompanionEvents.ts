@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { Bun, Pointer } from '../behavior/behaviorController';
 import { loadPrefs } from '../prefs';
 import type { Perch } from '../perch';
+import { base } from '@/lib/base';
 import type { Variant, State } from '../types';
 
 /** selector (or case-study path) → what that part of the site brings out */
@@ -80,7 +81,8 @@ export function useCompanionEvents(bun: Bun, perch: { current: Perch }, path: st
     document.addEventListener('click', (e) => {
       const a = (e.target as Element).closest?.('a');
       if (!a) return;
-      const href = a.getAttribute('href') ?? '';
+      const raw = a.getAttribute('href') ?? '';
+      const href = base && raw.startsWith(base) ? raw.slice(base.length) || '/' : raw;
       if (href.endsWith('.pdf')) bun.request('SALUTING');
       else if (href === '/' && document.querySelector('.nf')) bun.request('RETURNING_HOME');
       else if (a.target === '_blank' || href.startsWith('/work/')) {

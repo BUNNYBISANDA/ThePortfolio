@@ -24,6 +24,7 @@ jobs:
       - run: npm run build
         env:
           PAGES: '1'
+          NEXT_PUBLIC_BASE_PATH: /ThePortfolio
           NEXT_PUBLIC_SITE_URL: https://bunnybisanda.github.io
       - uses: actions/upload-pages-artifact@v5
         with:

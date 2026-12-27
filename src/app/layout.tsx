@@ -6,6 +6,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Interactions } from '@/components/interactions/Interactions';
 import { Shortcuts } from '@/components/interactions/Shortcuts';
 import { profile } from '@/content/profile';
+import { base } from '@/lib/base';
 import { BunCompanion } from '@/features/bun/components/BunCompanion';
 
 const sans = Instrument_Sans({ subsets: ['latin'], axes: ['wdth'], variable: '--font-sans', display: 'swap' });
@@ -19,7 +20,7 @@ const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variabl
  */
 const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{
 var q=location.search,force=/[?&]intro=(1|debug)/.test(q);
-if(location.pathname!=='/'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(location.pathname.replace(/\\/$/,'')!=='${base}'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 if(!force&&(sessionStorage.getItem('bun-intro')||localStorage.getItem('bun-intro')==='off'))return;
 d.dataset.intro='play';
 var end=function(){if(window.__introClaimed)return;delete d.dataset.intro;try{sessionStorage.setItem('bun-intro','seen')}catch(e){}};

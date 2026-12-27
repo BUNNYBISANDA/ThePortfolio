@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { profile } from '@/content/profile';
 import { geo } from '@/content/geo';
+import { asset } from '@/lib/base';
 import { RouteMap } from './RouteMap';
 
 const Lines = ({ items }: { items: string[] }) => items.map((l, i) => (
@@ -24,7 +25,7 @@ export function Engineer() {
 
         <figure className="portrait" data-part="Portrait · survey">
           <div className="portrait-frame">
-            <Image src="/images/portrait/bisanda.webp" alt="Bisanda Jayathilaka smiling, wearing glasses, a navy blazer and a white shirt"
+            <Image src={asset('/images/portrait/bisanda.webp')} alt="Bisanda Jayathilaka smiling, wearing glasses, a navy blazer and a white shirt"
               width={960} height={1200} sizes="(max-width: 700px) 90vw, 36vw" />
             <svg className="portrait-marks" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
               <path d="M-14 0H24M0 -14V24M376 0H414M400 -14V24M-14 500H24M0 476V514M376 500H414M400 476V514" />
