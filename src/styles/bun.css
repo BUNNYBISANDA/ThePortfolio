@@ -1,0 +1,34 @@
+/* The companion layer: nothing here takes pointer events except BUN itself and its menu. */
+.bun { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.bun[data-hidden] { display: none; }
+html[data-intro] .bun { visibility: hidden; }
+.bun-stage { position: absolute; pointer-events: none; }
+.bun-stage canvas { pointer-events: none; }
+.bun-static { position: absolute; left: 50%; transform: translateX(-50%); line-height: 0; }
+/* a fine outline keeps the white shell readable on the light chapters */
+html:has(.head[data-tone='light'], .head[data-tone='bone']) .bun-stage { filter: drop-shadow(0 0 1px rgb(9 9 9 / .65)) drop-shadow(0 2px 3px rgb(9 9 9 / .25)); }
+.bun-hit { position: absolute; pointer-events: auto; border-radius: 40% 40% 24% 24%; }
+.bun-menu { position: absolute; pointer-events: auto; color: var(--ivory); }
+html:has(.head[data-tone='light'], .head[data-tone='bone']) .bun-menu summary { color: var(--obsidian); }
+.bun-menu summary { width: 24px; height: 28px; display: grid; place-items: center; list-style: none; cursor: pointer; font-size: 18px; opacity: .75; }
+.bun-menu summary::-webkit-details-marker { display: none; }
+.bun-menu summary:hover, .bun-menu summary:focus-visible, .bun-menu[open] summary { opacity: 1; }
+.bun-menu div { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; min-width: 208px; background: var(--carbon); color: var(--ivory); border: 1px solid rgb(242 240 235 / .25); }
+.bun-menu div button { text-align: left; min-height: 40px; padding: 0 14px; font-size: 14px; }
+.bun-menu div button:hover, .bun-menu div button:focus-visible { background: var(--vermilion); color: var(--obsidian); }
+.bun-menu div button[aria-pressed='true']::after { content: ' ✓'; }
+@media (max-width: 699px) { .bun-menu div { position: fixed; left: 12px; right: 12px; top: 80px; transform: none; } }
+
+.bun-court { width: min(1040px, 96vw); height: min(640px, 88vh); max-width: none; max-height: none; padding: 0; border: 1px solid rgb(242 240 235 / .25); background: var(--obsidian); color: var(--ivory); --mute: var(--paper-mute); --rule: rgb(242 240 235 / .18); }
+.bun-court[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.bun-court::backdrop { background: rgb(9 9 9 / .82); }
+.bun-court header, .bun-court footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; min-height: 72px; }
+.bun-court header { border-bottom: 1px solid var(--rule); }
+.bun-court footer { border-top: 1px solid var(--rule); }
+.bun-court footer .serif { font-size: clamp(22px, 3vw, 32px); }
+.bun-court-score b { font: 600 34px/1 var(--sans); font-stretch: 75%; color: var(--vermilion); margin-inline: 8px 16px; }
+.bun-court-area { position: relative; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; }
+@media (max-width: 599px) { .bun-court header h2 { display: none; } .bun-court header, .bun-court footer { padding: 10px 12px; } }
+
+.nf-sign { display: flex; align-items: flex-end; gap: 24px; margin-block: 8px 24px; }
+.nf-sign [data-bun-perch] { width: 120px; height: 130px; border-bottom: 1px solid var(--rule); }

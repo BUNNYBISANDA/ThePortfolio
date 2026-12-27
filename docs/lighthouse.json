@@ -1,0 +1,74 @@
+[
+  {
+    "form": "mobile",
+    "route": "/",
+    "perf": 95,
+    "a11y": 100,
+    "best": 100,
+    "seo": 100,
+    "FCP": "1.2 s",
+    "LCP": "1.2 s",
+    "TBT": "250 ms",
+    "CLS": "0.002"
+  },
+  {
+    "form": "mobile",
+    "route": "/overview",
+    "perf": 100,
+    "a11y": 100,
+    "best": 100,
+    "seo": 100,
+    "FCP": "0.8 s",
+    "LCP": "0.8 s",
+    "TBT": "20 ms",
+    "CLS": "0.014"
+  },
+  {
+    "form": "mobile",
+    "route": "/work/hook-menclub",
+    "perf": 100,
+    "a11y": 100,
+    "best": 100,
+    "seo": 100,
+    "FCP": "0.8 s",
+    "LCP": "0.8 s",
+    "TBT": "30 ms",
+    "CLS": "0.026"
+  },
+  {
+    "form": "desktop",
+    "route": "/",
+    "perf": 100,
+    "a11y": 100,
+    "best": 100,
+    "seo": 100,
+    "FCP": "0.3 s",
+    "LCP": "0.3 s",
+    "TBT": "30 ms",
+    "CLS": "0"
+  },
+  {
+    "form": "desktop",
+    "route": "/overview",
+    "perf": 100,
+    "a11y": 100,
+    "best": 100,
+    "seo": 100,
+    "FCP": "0.3 s",
+    "LCP": "0.3 s",
+    "TBT": "0 ms",
+    "CLS": "0"
+  },
+  {
+    "form": "desktop",
+    "route": "/work/hook-menclub",
+    "perf": 100,
+    "a11y": 100,
+    "best": 100,
+    "seo": 100,
+    "FCP": "0.2 s",
+    "LCP": "0.4 s",
+    "TBT": "0 ms",
+    "CLS": "0.001"
+  }
+]

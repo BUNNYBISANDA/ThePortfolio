@@ -1,0 +1,26 @@
+[
+  {
+    "form": "mobile",
+    "route": "/",
+    "perf": 71,
+    "a11y": 100,
+    "best": 100,
+    "seo": 100,
+    "FCP": "0.9 s",
+    "LCP": "0.9 s",
+    "TBT": "2,920 ms",
+    "CLS": "0.002"
+  },
+  {
+    "form": "desktop",
+    "route": "/",
+    "perf": 96,
+    "a11y": 100,
+    "best": 100,
+    "seo": 100,
+    "FCP": "0.3 s",
+    "LCP": "0.3 s",
+    "TBT": "160 ms",
+    "CLS": "0.001"
+  }
+]

@@ -1,0 +1,24 @@
+/* The intro is hidden unless the pre-paint script asks for it, so no script means no intro. */
+.intro { display: none; }
+html[data-intro] .intro { display: block; position: fixed; inset: 0; z-index: 150; pointer-events: none; color: var(--ivory); }
+.intro-backdrop { position: absolute; inset: 0; background: var(--obsidian); pointer-events: auto; }
+.intro-line { position: absolute; left: 6%; right: 6%; top: var(--surface, 66%); height: 1px; margin-top: 1px; background: linear-gradient(90deg, transparent, rgb(242 240 235 / .5) 18%, rgb(242 240 235 / .5) 82%, transparent); opacity: var(--line, 1); }
+.intro-type, .intro-clip { position: absolute; inset: 0; }
+.intro-word { position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 0 0; will-change: transform; transform: translate3d(0, 200vh, 0); --depth: 1;
+  text-shadow: 0 calc(var(--depth) * .008em) 0 rgb(176 173 166 / var(--depth)), 0 calc(var(--depth) * .016em) 0 rgb(140 137 131 / var(--depth)), 0 calc(var(--depth) * .024em) 0 rgb(100 98 94 / var(--depth)), 0 calc(var(--depth) * .032em) 0 rgb(68 66 64 / var(--depth)), 0 calc(var(--depth) * .06em) .09em rgb(0 0 0 / calc(var(--depth) * .8)); }
+.intro-dot { position: absolute; left: 0; top: 0; border-radius: 50%; background: var(--signature); opacity: 0; }
+.intro-canvas { position: absolute !important; inset: 0; pointer-events: none !important; }
+.intro-canvas canvas { pointer-events: none; }
+.intro-controls { position: absolute; right: var(--gutter); bottom: 20px; display: flex; align-items: center; gap: 20px; pointer-events: auto; }
+.intro-controls .act { min-height: 44px; }
+.intro-controls { opacity: var(--line, 1); }
+.intro-controls button[aria-pressed] { min-height: 44px; }
+.intro-still { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 24px; }
+.intro-still p { font-size: clamp(30px, 6vw, 72px); white-space: nowrap; }
+.intro-still i { display: inline-block; width: .18em; height: .18em; margin-left: .05em; border-radius: 50%; background: var(--signature); }
+.intro[data-phase='still'] .intro-line { display: none; }
+
+/* BUN's perch in the hero, and the way back to the intro */
+.bun-replay { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; text-decoration: none; margin-block: -6px; }
+.bun-replay svg { transition: transform var(--ui) var(--ease-out); transform-origin: 50% 100%; }
+.bun-replay:hover svg, .bun-replay:focus-visible svg { transform: rotate(-9deg) translateY(-2px); }
