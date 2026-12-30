@@ -70,6 +70,39 @@ test.describe('layout', () => {
   }
 });
 
+test.describe('quick view', () => {
+  for (const [w, h] of [[1920, 1080], [1440, 900], [1366, 650], [390, 844]] as const) {
+    test(`is one screen with no page scroll at ${w}×${h}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/overview');
+      expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(0);
+      await expect(page.getByRole('link', { name: /Download CV/ })).toBeInViewport({ ratio: 1 });
+    });
+  }
+
+  test('a skill lights up where it was used, and a project can be picked', async ({ page }) => {
+    await page.goto('/overview');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('button', { name: 'MongoDB', exact: true }).click();
+    await expect(page.locator('.qv-where')).toHaveText('MongoDB: Review Intelligence');
+    await expect(page.locator('.qv-project[data-on] h3')).toHaveText('Industrial Digitalization');
+    await page.locator('.qv-list').getByRole('button', { name: /MEDI Notes/ }).click();
+    await expect(page.locator('.qv-project[data-on] h3')).toHaveText('MEDI Notes');
+  });
+
+  test('on a phone the GPA opens first and the tabs switch sections', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/overview');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('.qv-stats').getByText('GPA out of 4.00')).toBeVisible();
+    await expect(page.locator('.qv-work')).toBeHidden();
+    await expect(page.locator('.qv-exp')).toBeHidden();
+    await page.locator('.qv-tabs').getByRole('button', { name: 'Experience' }).click();
+    await expect(page.locator('.qv-exp')).toBeVisible();
+    await expect(page.locator('.qv-work')).toBeHidden();
+  });
+});
+
 test.describe('interactions', () => {
   test('copy email writes to the clipboard and confirms', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
